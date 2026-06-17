@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab. Coffee & Hookah | Ultra Luxury Lounge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- PREMIUM SIFIRLAMALAR VE DEĞİŞKENLER --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-dark: #040404;
+            --bg-light: #0b0b0b;
+            --card-bg: #121212;
+            --accent-gold: #d4af37;
+            --accent-glow: rgba(212, 175, 55, 0.5);
+            --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --text-main: #ffffff;
+            --text-sub: #b3b3b3;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .luxury-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- GÖZ ALICI HIZLI VE BOL CSS ANİMASYONLARI (KEYFRAMES) --- */
+        @keyframes zoomBackground {
+            0% { transform: scale(1.2); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes revealUp {
+            0% { opacity: 0; transform: translateY(70px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes navSlide {
+            0% { transform: translateY(-100px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes goldPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); transform: scale(1); }
+            50% { box-shadow: 0 0 25px 5px rgba(212, 175, 55, 0.3); transform: scale(1.02); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); transform: scale(1); }
+        }
+
+        @keyframes borderNeon {
+            0%, 100% { border-color: rgba(212, 175, 55, 0.1); }
+            50% { border-color: rgba(212, 175, 55, 0.9); box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
+        }
+
+        @keyframes floatItem {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        /* --- ÜST SEÇENEK MENÜSÜ (NAVBAR) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(4, 4, 4, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: navSlide 1s cubic-bezier(0.25, 1, 0.5, 1) both;
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO (GİRİŞ KAPRAĞI) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(4, 4, 4, 1)), url('https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
+            z-index: -1;
+            animation: zoomBackground 2s cubic-bezier(0.25, 1, 0.5, 1) both;
+        }
+
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            animation: revealUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) both;
+            animation-delay: 0.3s;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-sub);
+            max-width: 750px;
+            margin-bottom: 40px;
+            animation: revealUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) both;
+            animation-delay: 0.5s;
+        }
+
+        .hero-btn-container {
+            animation: revealUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) both;
+            animation-delay: 0.7s;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: goldPulse 3s infinite ease-in-out;
+        }
+
+        .btn-gold:hover {
+            background-color: #fff;
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.25);
+        }
+
+        /* --- BÖLÜM YAPILARI --- */
+        section {
+            padding: 140px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 3.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+        }
+
+        /* --- KONSEPT KARTLARI (AGRESİF ANİMASYONLU) --- */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .concept-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.03);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(212, 175, 55, 0.05));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .concept-card:hover::before {
+            opacity: 1;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            border-color: var(--accent-gold);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .concept-icon {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .concept-card:hover .concept-icon {
+            transform: scale(1.25);
+            animation: floatItem 2.5s infinite ease-in-out;
+        }
+
+        .concept-card h3 {
+            font-size: 1.9rem;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .concept-card:hover h3 {
+            color: var(--accent-gold);
+        }
+
+        /* --- İMZA LEZZETLER MENÜSÜ --- */
+        .menu-preview {
+            background-color: var(--bg-light);
+        }
+
+        .menu-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 50px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 35px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+            transition: all 0.4s ease;
+        }
+
+        .menu-item:hover {
+            border-bottom-color: var(--accent-gold);
+            transform: translateX(12px);
+            padding-left: 5px;
+        }
+
+        .menu-item-info h4 {
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .menu-price {
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 1.15rem;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover .menu-price {
+            transform: scale(1.1);
+        }
+
+        /* --- PARLAYAN INSTAGRAM ALANI (DİNAMİK DEEP LINK) --- */
+        .instagram-zone {
+            background: linear-gradient(rgba(4,4,4,0.92), rgba(4,4,4,0.92)), url('https://images.unsplash.com/photo-1568649929103-28ffbfcabc1c?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            text-align: center;
+        }
+
+        .insta-luxury-box {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 70px 50px;
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            animation: borderNeon 5s infinite ease-in-out;
+        }
+
+        .insta-logo-animation {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 30px;
+            background: var(--insta-gradient);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #fff;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .insta-luxury-box:hover .insta-logo-animation {
+            transform: scale(1.2) rotate(12deg);
+        }
+
+        .btn-insta {
+            background: var(--insta-gradient);
+            color: #fff;
+            padding: 18px 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(220, 39, 67, 0.25);
+        }
+
+        .btn-insta:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 30px rgba(220, 39, 67, 0.55);
+        }
+
+        /* --- SIKÇA SORULAN SORULAR (AKORDİYON) --- */
+        .faq-section {
+            background-color: var(--bg-light);
+        }
+
+        .faq-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.02);
+            margin-bottom: 20px;
+            transition: border-color 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .faq-question {
+            padding: 24px 35px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #181818;
+            color: var(--accent-gold);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            padding: 0 35px;
+            color: var(--text-sub);
+        }
+
+        /* --- LÜKS ŞUBELER --- */
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .branch-card {
+            background-color: var(--card-bg);
+            border-left: 5px solid var(--accent-gold);
+            padding: 50px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .branch-card:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .link-arrow {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .link-arrow:hover {
+            color: #fff;
+            transform: translateX(8px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #020202;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        footer span {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE DÜZENLEMELER */
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; }
+            .nav-links { display: none; } /* Mobilde sade durması için menüyü gizler */
+            .hero h1 { font-size: 3.5rem; }
+            .section-header h2 { font-size: 2.3rem; }
+            .menu-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- YENİ: ÜST SEÇENEK MENÜSÜ (NAVBAR) -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">Lab.<span>Cafe</span></a>
+        <ul class="nav-links">
+            <li><a href="#">Ana Sayfa</a></li>
+            <li><a href="#konsept">Konseptimiz</a></li>
+            <li><a href="#menü">İmza Lezzetler</a></li>
+            <li><a href="#instagram">Sosyal Medya</a></li>
+            <li><a href="#iletisim">Şubelerimiz</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <h1>Lab. <span>Coffee & Hookah</span></h1>
+        <p>Ayrıcalıklı nargile harmonileri, özenle kavrulmuş dünya kahveleri ve kusursuz mimari ambiyans ile anı sanata dönüştürün.</p>
+        <div class="hero-btn-container">
+            <button class="btn-gold" onclick="alert('Dijital Menü Altyapısı Entegre Ediliyor!')">Özel Menüyü Keşfet</button>
+        </div>
+    </section>
+
+    <!-- KONSEPT BÖLÜMÜ -->
+    <section id="konsept" class="container">
+        <div class="section-header">
+            <p>Ayrıcalıklı Deneyim</p>
+            <h2>Lab Seçkileri</h2>
+        </div>
+        <div class="concept-grid">
+            <div class="concept-card">
+                <span class="concept-icon">☕</span>
+                <h3>Artisan Kahve</h3>
+                <p>Dünyanın en seçkin rotalarından toplanan birinci sınıf kahve çekirdekleri, ödüllü baristalarımızın ellerinde özel bir ritüele dönüşüyor.</p>
+            </div>
+            <div class="concept-card">
+                <span class="concept-icon">💨</span>
+                <h3>Premium Hookah</h3>
+                <p>Dünyaca ünlü tütün harmanları ve son teknoloji filtrasyon sistemine sahip cam takımlarla kesintisiz ve saf nargile keyfi.</p>
+            </div>
+            <div class="concept-card">
+                <span class="concept-icon">🍔</span>
+                <h3>Gurme Mutfak</h3>
+                <p>Sadece damağınıza değil, göz zevkinize de hitap edecek şekilde tasarlanmış modern dünya atıştırmalıkları ve imza tatlılar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- İMZA LEZZETLER MENÜSÜ -->
+    <section id="menü" class="menu-preview">
+        <div class="container">
+            <div class="section-header">
+                <p>Mutfak & Bar</p>
+                <h2>Lab İmza Lezzetler</h2>
+            </div>
+            <div class="menu-wrapper">
+                <div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Special Lab Blend Shisha</h4>
+                            <p>Egzotik meyveler ve gizli nane dokunuşlu premium harman</p>
+                        </div>
+                        <div class="menu-price">💨 Premium</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Gold Cold Brew</h4>
+                            <p>24 saat boyunca damla damla demlenmiş soğuk kahve aroması</p>
+                        </div>
+                        <div class="menu-price">☕ Artisan</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Lab Burger & Crispy Chips</h4>
+                            <p>Özel soslu gurme dana köftesi ve çıtır patatesler</p>
+                        </div>
+                        <div class="menu-price">🍔 Gurme</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>San Sebastian Cheesecake</h4>
+                            <p>Akışkan kıvamlı, orijinal Belçika çikolatası eşliğinde</p>
+                        </div>
+                        <div class="menu-price">🍰 Tatlı</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KESİN ÇALIŞAN AKILLI INSTAGRAM ALANI -->
+    <section id="instagram" class="instagram-zone">
+        <div class="container">
+            <div class="insta-luxury-box">
+                <div class="insta-logo-animation">📸</div>
+                <h3>Instagram'da Lab Kültürü</h3>
+                <p>Hikayelerimizi, özel etkinliklerimizi ve canlı ambiyansımızı kaçırmamak için resmi hesabımızı takibe alın.</p>
+                <a href="instagram://user?username=lab.coffeehookah" id="instaLink" class="btn-insta" target="_blank">@lab.coffeehookah</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIKÇA SORULAN SORULAR -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <p>Merkez Edilenler</p>
+                <h2>Sıkça Sorulan Sorular</h2>
+            </div>
+            <div class="faq-wrapper">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Nargile tütün çeşitleriniz nelerdir? <span>+</span></div>
+                    <div class="faq-answer"><p style="padding: 20px 0;">Dünyanın en iyi tütün markalarını (Al Fakher, Nakhla, Starbuzz) ve tamamen Lab'a özel karışımları sunuyoruz.</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Mekanlarınızda rezervasyon gerekli mi? <span>+</span></div>
+                    <div class="faq-answer"><p style="padding: 20px 0;">Hafta içi yer bulabilirsiniz ancak özellikle hafta sonu akşamları için yukarıdaki numaralarımızdan rezervasyon yaptırmanızı öneririz.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ŞUBELER & İLETİŞİM -->
+    <section id="iletisim" class="container">
+        <div class="section-header">
+            <p>Lokasyonlar</p>
+            <h2>Şubelerimiz & İletişim</h2>
+        </div>
+        <div class="branch-grid">
+            <div class="branch-card">
+                <h4>📍 Uncubozköy Şubesi</h4>
+                <p>Şehrin en prestijli noktasında, modern mimari ve konforlu lounge alanıyla hizmetinizdeyiz.</p>
+                <p style="margin-top:15px;"><strong>Rezervasyon:</strong> 0530 467 71 45</p>
+                <a href="tel:05304677145" class="link-arrow">Hemen Rezervasyon Yap →</a>
+            </div>
+            <div class="branch-card">
+                <h4>📍 Saruhanlı Şubesi</h4>
+                <p>Geniş dış mekanı, ferah bahçesi ve eşsiz nargile sunumlarıyla keyif dolu anların tek adresi.</p>
+                <p style="margin-top:15px;"><strong>Rezervasyon:</strong> 0546 237 11 72</p>
+                <a href="tel:05462371172" class="link-arrow">Hemen Rezervasyon Yap →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Lab. Coffee & Hookah. Tüm Hakları Saklıdır. | Crafted by <span>Neo</span></p>
+    </footer>
+
+    <!-- INTERAKTIF SCRIPT ALTYAPISI -->
+    <script>
+        // SSS Akordiyon Fonksiyonu
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const span = element.querySelector('span');
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                answer.style.maxHeight = '0px';
+                span.innerText = '+';
+            } else {
+                answer.style.maxHeight = answer.scrollHeight + "px";
+                span.innerText = '-';
+            }
+        }
+
+        // Akıllı Akış Kontrollü Instagram Link Tetikleyicisi
+        document.getElementById('instaLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            var startTime = Date.now();
+            
+            // Cihaz mobilse doğrudan Instagram uygulamasını açmayı zorlar
+            window.location.href = "instagram://user?username=lab.coffeehookah";
+            
+            // Eğer uygulama yoksa veya masaüstündeyse 1.2 saniye sonra web linkini açar
+            setTimeout(function() {
+                if (Date.now() - startTime < 1800) {
+                    window.open("https://www.instagram.com/lab.coffeehookah/", "_blank");
+                }
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
